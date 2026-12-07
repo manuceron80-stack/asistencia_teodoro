@@ -59,13 +59,13 @@ El repositorio ya incluye `railway.json` (build con Nixpacks, healthcheck `/up`,
 
 1. Entra a <https://railway.com> → **Login with GitHub** (crea la cuenta gratis con tu GitHub) y verifica tu plan/crédito.
 2. **New Project → Deploy from GitHub repo** → elige `asistencia_teodoro` (autoriza la app de Railway en GitHub si lo pide).
-3. En el proyecto: **+ New → Database → Add MySQL**.
+3. En el proyecto: **+ New → Docker Image** con `mariadb:11` (nombre del servicio `MariaDB`), variables `MARIADB_ROOT_PASSWORD`, `MARIADB_DATABASE=railway`, `MARIADB_USER=app`, `MARIADB_PASSWORD` y un **Volume** en `/var/lib/mysql`. (No uses la plantilla MySQL 9: su autenticación `caching_sha2_password` falla con el PHP de Nixpacks.)
 4. Abre el servicio de la app → **Variables** y agrega:
    - `APP_ENV=production`, `APP_DEBUG=false`
    - `APP_KEY` → genera una en tu PC con `php artisan key:generate --show` y pégala (formato `base64:...`)
    - `APP_URL` → la URL pública del paso 5 (`https://...up.railway.app`)
-   - `DB_CONNECTION=mysql`, `DB_HOST=${{MySQL.MYSQLHOST}}`, `DB_PORT=${{MySQL.MYSQLPORT}}`, `DB_DATABASE=${{MySQL.MYSQLDATABASE}}`, `DB_USERNAME=${{MySQL.MYSQLUSER}}`, `DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}` (si tu servicio MySQL se llama distinto, cambia `MySQL`)
-   - `SESSION_DRIVER=file`, `LOG_CHANNEL=stderr`, `APP_LOCALE=es`
+   - `DB_CONNECTION=mysql`, `DB_HOST=${{MariaDB.RAILWAY_PRIVATE_DOMAIN}}`, `DB_PORT=3306`, `DB_DATABASE=${{MariaDB.MARIADB_DATABASE}}`, `DB_USERNAME=${{MariaDB.MARIADB_USER}}`, `DB_PASSWORD=${{MariaDB.MARIADB_PASSWORD}}`
+   - `SESSION_DRIVER=file`, `CACHE_STORE=file`, `LOG_CHANNEL=stderr`, `APP_LOCALE=es`
    - `ADMIN_USUARIO` y `ADMIN_PASSWORD` (mín. 8 caracteres; elige una contraseña segura propia)
 5. **Settings → Networking → Generate Domain** para obtener la URL pública y colócala en `APP_URL`.
 6. Redeploy. Entra a la URL e inicia sesión con `ADMIN_USUARIO`/`ADMIN_PASSWORD`; crea los demás usuarios desde el sistema. Tras el primer arranque puedes quitar `ADMIN_PASSWORD` de las variables.
