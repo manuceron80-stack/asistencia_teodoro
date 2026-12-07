@@ -24,6 +24,7 @@ use RuntimeException;
 /**
  * Datos FICTICIOS de demostración local (ciclo 2026-2027). Idempotente: usa firstOrCreate y nunca
  * sobrescribe usuarios ni registros existentes. No ejecutar en producción.
+ * Con MUESTRA_PRODUCCION=1 (+ MUESTRA_ADMIN, MUESTRA_ADMIN_PASSWORD, MUESTRA_MAESTRO_PASSWORD) puede cargarse en línea.
  * Credenciales de demostración: admin / Admin2026!, maestro1 y maestro2 / Maestro2026!
  */
 class DemoSeeder extends Seeder
@@ -34,12 +35,12 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (app()->isProduction()) {
+        if (app()->isProduction() && ! env('MUESTRA_PRODUCCION')) {
             throw new RuntimeException('DemoSeeder no debe ejecutarse en producción.');
         }
         $this->call(CatalogosSeeder::class);
 
-        Usuario::firstOrCreate(['Usuario' => 'admin'], ['Contrasena' => 'Admin2026!', 'rol' => 'administrador', 'activo' => true]);
+        Usuario::firstOrCreate(['Usuario' => env('MUESTRA_ADMIN', 'admin')], ['Contrasena' => env('MUESTRA_ADMIN_PASSWORD', 'Admin2026!'), 'rol' => 'administrador', 'activo' => true]);
 
         // Solo se marca activo si no existe otro ciclo activo (un único ciclo activo).
         $ciclo = CicloEscolar::firstOrCreate(['Nombre' => '2026-2027'], [
@@ -61,7 +62,7 @@ class DemoSeeder extends Seeder
         ];
 
         foreach ($configuraciones as $c) {
-            $usuario = Usuario::firstOrCreate(['Usuario' => $c['usuario']], ['Contrasena' => 'Maestro2026!', 'rol' => 'maestro', 'activo' => true]);
+            $usuario = Usuario::firstOrCreate(['Usuario' => $c['usuario']], ['Contrasena' => env('MUESTRA_MAESTRO_PASSWORD', 'Maestro2026!'), 'rol' => 'maestro', 'activo' => true]);
             $maestro = Maestro::firstOrCreate(['idUsuarios' => $usuario->idUsuarios], [
                 'Nombre' => $c['nombre'], 'ap_paterno' => $c['paterno'], 'ap_materno' => $c['materno'], 'telefono' => '5550000'.($c['indice'] + 1).'00',
             ]);

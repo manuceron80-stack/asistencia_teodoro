@@ -53,6 +53,11 @@ class InstalarSistema extends Command
             $this->info("Administrador '$usuario' creado.");
         }
 
+        if (env('MUESTRA_PRODUCCION')) {
+            (new \Database\Seeders\DemoSeeder)->run();
+            $this->info('Datos de muestra cargados (idempotente).');
+        }
+
         return self::SUCCESS;
     }
 }
