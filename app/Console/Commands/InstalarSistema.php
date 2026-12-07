@@ -32,6 +32,15 @@ class InstalarSistema extends Command
 
         (new CatalogosSeeder)->run();
 
+        // ADMIN_RESET=1 recrea/reactiva la cuenta ADMIN_USUARIO con ADMIN_PASSWORD (quitar la variable después).
+        if (env('ADMIN_RESET') && env('ADMIN_USUARIO') && strlen((string) env('ADMIN_PASSWORD')) >= 8) {
+            $admin = Usuario::firstOrNew(['Usuario' => env('ADMIN_USUARIO')]);
+            $admin->fill(['Contrasena' => env('ADMIN_PASSWORD'), 'rol' => 'administrador', 'activo' => true])->save();
+            $this->info("Administrador '{$admin->Usuario}' restablecido y activo.");
+
+            return self::SUCCESS;
+        }
+
         if (Usuario::where('rol', 'administrador')->doesntExist()) {
             $usuario = env('ADMIN_USUARIO');
             $password = env('ADMIN_PASSWORD');
