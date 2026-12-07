@@ -1,0 +1,2 @@
+body{background:#f8f9fa}
+@media print{.sidebar,header,.d-print-none{display:none!important}main{padding:0!important}}

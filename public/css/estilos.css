@@ -1,0 +1,131 @@
+/* ============================================================================
+   Estilos generales - Sistema de control de asistencia
+   Escuela Primaria Teodoro R. Guerrero
+   Misma paleta del proyecto de referencia: azul principal, fondo blanco y gris claro.
+   ============================================================================ */
+
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+/* Diseño original: barra lateral oscura + cabecera blanca */
+.sidebar { width: 240px; flex: none; }
+.sidebar .nav-link:hover { background-color: rgba(255, 255, 255, 0.12); }
+@media (max-width: 767px) {
+    .sidebar { display: none; position: fixed; z-index: 1000; height: 100%; overflow-y: auto; }
+    .sidebar.abierto { display: block; }
+}
+@media print {
+    .sidebar, header, .d-print-none { display: none !important; }
+    main { padding: 0 !important; }
+}
+
+/* Los iconos de Bootstrap Icons ya no se cargan (sin CDN) */
+i.bi { display: none; }
+.encabezado-seccion, .tarjeta-estadistica, .tarjeta-contenido, .navbar-sistema { border-radius: 0.375rem; }
+
+/* Barra de navegacion */
+.navbar-sistema {
+    background-color: #0d6efd;
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.15);
+}
+
+.navbar-sistema .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+}
+
+.navbar-sistema .nav-link:hover,
+.navbar-sistema .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.navbar-sistema .dropdown-menu .dropdown-item.active {
+    background-color: #0d6efd;
+}
+
+/* Encabezado de seccion */
+.encabezado-seccion {
+    background-color: #f4f6f9;
+    border: 1px solid #e2e6ea;
+    border-radius: 0.5rem;
+    padding: 1.15rem 1.4rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Tarjetas de estadisticas en el dashboard */
+.tarjeta-estadistica {
+    background-color: #ffffff;
+    border: 1px solid #e2e6ea;
+    border-top: 4px solid #0d6efd;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-estadistica .numero-estadistica {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0d6efd;
+    line-height: 1.1;
+}
+
+.tarjeta-estadistica.estado-presente { border-top-color: #198754; }
+.tarjeta-estadistica.estado-presente .numero-estadistica { color: #198754; }
+.tarjeta-estadistica.estado-ausente { border-top-color: #dc3545; }
+.tarjeta-estadistica.estado-ausente .numero-estadistica { color: #dc3545; }
+.tarjeta-estadistica.estado-retardo { border-top-color: #ffc107; }
+.tarjeta-estadistica.estado-retardo .numero-estadistica { color: #b58900; }
+
+/* Tarjetas de formularios y tablas */
+.tarjeta-contenido {
+    background-color: #ffffff;
+    border: 1px solid #e2e6ea;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-contenido .card-header {
+    background-color: #f4f6f9;
+    border-bottom: 1px solid #e2e6ea;
+    font-weight: 600;
+}
+
+/* Tablas */
+.table thead th {
+    background-color: #f4f6f9;
+    color: #343a40;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.acciones-tabla {
+    white-space: nowrap;
+}
+
+/* Pase de lista */
+.fila-pase.fila-bloqueada {
+    opacity: 0.6;
+}
+
+.fila-pase .btn-check:checked + .btn-outline-success { color: #fff; }
+.fila-pase .btn-check:checked + .btn-outline-danger { color: #fff; }
+.fila-pase .btn-check:checked + .btn-outline-warning { color: #212529; }
+
+/* Inicio de sesion */
+.tarjeta-login {
+    max-width: 420px;
+    margin: 4rem auto;
+}
+
+/* Pie de pagina */
+.footer-sistema {
+    background-color: #f4f6f9;
+    border-top: 1px solid #e2e6ea;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
